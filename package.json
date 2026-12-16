@@ -13,22 +13,22 @@
     "format-check": "prettier --check ."
   },
   "devDependencies": {
-    "@driver-digital/vite-plugin-shopify-clean": "^1.1.2",
+    "@driver-digital/vite-plugin-shopify-clean": "^3.0.0",
     "@eslint/js": "^10.0.1",
-    "@shopify/prettier-plugin-liquid": "^1.10.2",
+    "@shopify/prettier-plugin-liquid": "^1.11.9",
     "@tailwindcss/forms": "^0.5.11",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "4.2.2",
-    "concurrently": "^9.2.1",
-    "eslint": "^10.0.3",
-    "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.4.0",
-    "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.7.2",
-    "tailwindcss": "^4.2.2",
-    "vite": "^8.0.0",
-    "vite-plugin-shopify": "^5.0.0",
-    "vite-plugin-shopify-import-maps": "^0.7.2"
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "4.3.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4",
+    "vite-plugin-shopify": "^5.0.1",
+    "vite-plugin-shopify-import-maps": "^0.7.4"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
