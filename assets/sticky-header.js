@@ -1,4 +1,4 @@
-//#region frontend/islands/sticky-header.js
+// frontend/islands/sticky-header.js
 var StickyHeader = class extends window.HTMLElement {
 	connectedCallback() {
 		this.header = document.getElementById("shopify-section-header");
@@ -24,15 +24,16 @@ var StickyHeader = class extends window.HTMLElement {
 		if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
 			if (this.preventHide) return;
 			window.requestAnimationFrame(this.hide.bind(this));
-		} else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) if (!this.preventReveal) window.requestAnimationFrame(this.reveal.bind(this));
-		else {
-			window.clearTimeout(this.isScrolling);
-			this.isScrolling = setTimeout(() => {
-				this.preventReveal = false;
-			}, 66);
-			window.requestAnimationFrame(this.hide.bind(this));
-		}
-		else if (scrollTop <= this.headerBounds.top) window.requestAnimationFrame(this.reset.bind(this));
+		} else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+			if (!this.preventReveal) window.requestAnimationFrame(this.reveal.bind(this));
+			else {
+				window.clearTimeout(this.isScrolling);
+				this.isScrolling = setTimeout(() => {
+					this.preventReveal = false;
+				}, 66);
+				window.requestAnimationFrame(this.hide.bind(this));
+			}
+		} else if (scrollTop <= this.headerBounds.top) window.requestAnimationFrame(this.reset.bind(this));
 		this.currentScrollTop = scrollTop;
 	}
 	hide() {
@@ -47,4 +48,3 @@ var StickyHeader = class extends window.HTMLElement {
 	}
 };
 window.customElements.define("sticky-header", StickyHeader);
-//#endregion

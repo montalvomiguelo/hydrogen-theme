@@ -1,5 +1,5 @@
 import { n as trapFocus, t as removeTrapFocus } from "@theme/theme";
-//#region frontend/islands/cart-drawer.js
+// frontend/islands/cart-drawer.js
 var CartDrawer = class extends window.HTMLElement {
 	constructor() {
 		super();
@@ -28,7 +28,9 @@ var CartDrawer = class extends window.HTMLElement {
 			this.classList.add("active");
 		});
 		this.addEventListener("transitionend", () => {
-			trapFocus(document.getElementById("CartDrawer"), this.querySelector("[tabindex=\"-1\"]"));
+			const containerToTrapFocusOn = document.getElementById("CartDrawer");
+			const focusElement = this.querySelector("[tabindex=\"-1\"]");
+			trapFocus(containerToTrapFocusOn, focusElement);
 		}, { once: true });
 		document.body.classList.add("overflow-hidden");
 	}
@@ -62,4 +64,3 @@ var CartDrawer = class extends window.HTMLElement {
 	}
 };
 window.customElements.define("cart-drawer", CartDrawer);
-//#endregion

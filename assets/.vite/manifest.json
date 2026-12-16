@@ -60,8 +60,8 @@
     "src": "frontend/islands/cart-items.js",
     "isDynamicEntry": true,
     "imports": [
-      "frontend/entrypoints/theme.js",
-      "_utils.js"
+      "_utils.js",
+      "frontend/entrypoints/theme.js"
     ]
   },
   "frontend/islands/cart-note.js": {

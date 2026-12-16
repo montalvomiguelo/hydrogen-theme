@@ -1,6 +1,6 @@
-/*! tailwindcss v4.2.2 | MIT License | https://tailwindcss.com */
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties {
-  @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+  @supports (((-webkit-hyphens: none)) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
     *, :before, :after, ::backdrop {
       --tw-translate-x: 0;
       --tw-translate-y: 0;
@@ -49,8 +49,9 @@
 
 @layer theme {
   :root, :host {
-    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-red-500: oklch(63.7% .237 25.331);
@@ -107,7 +108,7 @@
     -webkit-text-size-adjust: 100%;
     tab-size: 4;
     line-height: 1.5;
-    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
     font-feature-settings: var(--default-font-feature-settings, normal);
     font-variation-settings: var(--default-font-variation-settings, normal);
     -webkit-tap-highlight-color: transparent;
@@ -173,7 +174,7 @@
     border-collapse: collapse;
   }
 
-  :-moz-focusring {
+  :-moz-focusring:where(:not(iframe)) {
     outline: auto;
   }
 
@@ -255,11 +256,6 @@
 
   ::-webkit-search-decoration {
     -webkit-appearance: none;
-  }
-
-  ::-webkit-date-and-time-value {
-    min-height: 1lh;
-    text-align: inherit;
   }
 
   ::-webkit-datetime-edit {
@@ -411,7 +407,7 @@
   }
 
   :is(.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6):first-child {
-    margin-top: calc(var(--spacing) * 0);
+    margin-top: 0;
   }
 
   summary {
@@ -473,9 +469,6 @@
 
   ::-webkit-date-and-time-value {
     min-height: 1.5em;
-  }
-
-  ::-webkit-date-and-time-value {
     text-align: inherit;
   }
 
@@ -1235,11 +1228,11 @@
   }
 
   .inset-0 {
-    inset: calc(var(--spacing) * 0);
+    inset: 0;
   }
 
   .top-0 {
-    top: calc(var(--spacing) * 0);
+    top: 0;
   }
 
   .top-1\/2 {
@@ -1255,11 +1248,11 @@
   }
 
   .right-0 {
-    right: calc(var(--spacing) * 0);
+    right: 0;
   }
 
   .right-1 {
-    right: calc(var(--spacing) * 1);
+    right: var(--spacing);
   }
 
   .right-4 {
@@ -1267,11 +1260,11 @@
   }
 
   .bottom-0 {
-    bottom: calc(var(--spacing) * 0);
+    bottom: 0;
   }
 
   .bottom-1 {
-    bottom: calc(var(--spacing) * 1);
+    bottom: var(--spacing);
   }
 
   .bottom-12 {
@@ -1806,7 +1799,7 @@
   }
 
   .mt-1 {
-    margin-top: calc(var(--spacing) * 1);
+    margin-top: var(--spacing);
   }
 
   .mt-2 {
@@ -2193,11 +2186,11 @@
   }
 
   .gap-0 {
-    gap: calc(var(--spacing) * 0);
+    gap: 0;
   }
 
   .gap-1 {
-    gap: calc(var(--spacing) * 1);
+    gap: var(--spacing);
   }
 
   .gap-2 {
@@ -2257,7 +2250,7 @@
   }
 
   .rounded-full {
-    border-radius: 3.40282e38px;
+    border-radius: 2147483647px;
   }
 
   .rounded-t {
@@ -2446,7 +2439,7 @@
   }
 
   .p-0 {
-    padding: calc(var(--spacing) * 0);
+    padding: 0;
   }
 
   .p-2 {
@@ -2462,7 +2455,7 @@
   }
 
   .px-0 {
-    padding-inline: calc(var(--spacing) * 0);
+    padding-inline: 0;
   }
 
   .px-2 {
@@ -2482,7 +2475,7 @@
   }
 
   .py-1 {
-    padding-block: calc(var(--spacing) * 1);
+    padding-block: var(--spacing);
   }
 
   .py-2 {
@@ -2506,7 +2499,7 @@
   }
 
   .pt-1 {
-    padding-top: calc(var(--spacing) * 1);
+    padding-top: var(--spacing);
   }
 
   .pt-4 {
@@ -2746,17 +2739,17 @@
     --tw-prose-td-borders: var(--tw-prose-invert-td-borders);
   }
 
-  .peer-checked\:border-b-\[1\.5px\]:is(:where(.peer):checked ~ *) {
+  :is(:where(.peer):checked ~ .peer-checked\:border-b-\[1\.5px\]) {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1.5px;
   }
 
-  .peer-checked\:border-primary\/50:is(:where(.peer):checked ~ *) {
+  :is(:where(.peer):checked ~ .peer-checked\:border-primary\/50) {
     border-color: #14141480;
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    .peer-checked\:border-primary\/50:is(:where(.peer):checked ~ *) {
+    :is(:where(.peer):checked ~ .peer-checked\:border-primary\/50) {
       border-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
     }
   }
@@ -2793,7 +2786,7 @@
   }
 
   .last-of-type\:mb-0:last-of-type {
-    margin-bottom: calc(var(--spacing) * 0);
+    margin-bottom: 0;
   }
 
   .empty\:hidden:empty {
@@ -2909,7 +2902,7 @@
   }
 
   .data-\[variant\=link\]\:p-0[data-variant="link"] {
-    padding: calc(var(--spacing) * 0);
+    padding: 0;
   }
 
   .data-\[variant\=link\]\:text-inherit[data-variant="link"] {
@@ -2917,7 +2910,7 @@
   }
 
   .data-\[width\=full-width\]\:px-0[data-width="full-width"] {
-    padding-inline: calc(var(--spacing) * 0);
+    padding-inline: 0;
   }
 
   @media (min-width: 40rem) {
@@ -2964,7 +2957,7 @@
 
   @media (min-width: 48rem) {
     .md\:top-0 {
-      top: calc(var(--spacing) * 0);
+      top: 0;
     }
 
     .md\:col-span-1 {
@@ -2980,7 +2973,7 @@
     }
 
     .md\:mt-0 {
-      margin-top: calc(var(--spacing) * 0);
+      margin-top: 0;
     }
 
     .md\:block {
@@ -3119,7 +3112,7 @@
     }
 
     .md\:p-0 {
-      padding: calc(var(--spacing) * 0);
+      padding: 0;
     }
 
     .md\:p-8 {
@@ -3127,7 +3120,7 @@
     }
 
     .md\:px-0 {
-      padding-inline: calc(var(--spacing) * 0);
+      padding-inline: 0;
     }
 
     .md\:px-6 {
@@ -3147,7 +3140,7 @@
     }
 
     .md\:pt-0 {
-      padding-top: calc(var(--spacing) * 0);
+      padding-top: 0;
     }
 
     .md\:pt-8 {
@@ -3168,7 +3161,7 @@
     }
 
     .first-of-type\:md\:mt-0:first-of-type {
-      margin-top: calc(var(--spacing) * 0);
+      margin-top: 0;
     }
   }
 
@@ -3222,7 +3215,7 @@
     }
 
     .lg\:gap-1 {
-      gap: calc(var(--spacing) * 1);
+      gap: var(--spacing);
     }
 
     .lg\:gap-6 {
@@ -3294,7 +3287,7 @@
   }
 
   .\[\&\>\*\:first-child\]\:mt-0 > :first-child, .\[\&\>\[data-slot\=heading\]\+\[data-slot\=text\]\]\:mt-0 > [data-slot="heading"] + [data-slot="text"], .\[\&\>\[data-slot\=text\]\+\[data-slot\=heading\]\]\:mt-0 > [data-slot="text"] + [data-slot="heading"] {
-    margin-top: calc(var(--spacing) * 0);
+    margin-top: 0;
   }
 
   .active .\[\.active_\&\]\:block {
@@ -3302,7 +3295,7 @@
   }
 
   .active .\[\.active_\&\]\:translate-x-0 {
-    --tw-translate-x: calc(var(--spacing) * 0);
+    --tw-translate-x: 0px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
@@ -3335,7 +3328,7 @@
   }
 
   .js .menu-opening .\[\.js_\.menu-opening_\&\]\:translate-x-0 {
-    --tw-translate-x: calc(var(--spacing) * 0);
+    --tw-translate-x: 0px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
@@ -3354,7 +3347,7 @@
 
   .menu-opening .\[\.menu-opening_\&\]\:before\:inset-0:before {
     content: var(--tw-content);
-    inset: calc(var(--spacing) * 0);
+    inset: 0;
   }
 
   .menu-opening .\[\.menu-opening_\&\]\:before\:h-screen:before {
