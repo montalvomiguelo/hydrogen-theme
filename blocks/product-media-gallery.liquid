@@ -34,8 +34,10 @@
         assign media_wrapper_class = media_wrapper_class | append: ' md:aspect-[4/5]'
       endunless
       assign loading = 'lazy'
+      assign fetchpriority = 'auto'
       if is_first
         assign loading = 'eager'
+        assign fetchpriority = 'high'
       endif
     -%}
     <div class="aspect-square w-mobileGallery snap-center overflow-hidden rounded bg-contrast/10 md:w-full {{ media_wrapper_class }}">
@@ -44,7 +46,7 @@
         | image_url: width: 1445
         | image_tag:
           loading: loading,
-          preload: forloop.first,
+          fetchpriority: fetchpriority,
           width: media.preview_image.width,
           height: media.preview_image.height,
           class: 'w-full h-full aspect-[inherit] object-cover object-center',
