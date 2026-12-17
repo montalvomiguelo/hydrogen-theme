@@ -1,0 +1,15 @@
+autoInstallPeers: false
+
+# Wait until one day after release to install new versions of packages
+minimumReleaseAge: 1440
+
+# Prevent installation of packages where trust level decreases
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Transitive dependency of @shopify/cli-kit, published without provenance since 1.2.4
+  - '@vercel/detect-agent@1.2.5'
+
+# Control whether packages can run postinstall scripts. We disallow this to avoid the security risk
+# of running third-party code on install.
+allowBuilds:
+  protobufjs: false
