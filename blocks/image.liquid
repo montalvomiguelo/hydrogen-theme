@@ -24,9 +24,11 @@
     sizes="320px"
     alt="{{ image.alt | escape }}"
     class="aspect-[inherit] h-full w-full object-cover object-center"
-    {% unless lazy_load == false %}
+    {% if lazy_load == false %}
+      fetchpriority="high"
+    {% else %}
       loading="lazy"
-    {% endunless %}
+    {% endif %}
     width="{{ image.width }}"
     height="{{ image.height }}"
     {{ block.shopify_attributes }}
