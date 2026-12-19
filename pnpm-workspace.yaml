@@ -1,7 +1,7 @@
 autoInstallPeers: false
 
-# Wait until one day after release to install new versions of packages
-minimumReleaseAge: 1440
+# Wait until three days after release to install new versions of packages
+minimumReleaseAge: 4320
 
 # Prevent installation of packages where trust level decreases
 trustPolicy: no-downgrade
